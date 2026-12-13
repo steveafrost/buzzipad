@@ -752,13 +752,12 @@ class _MessageQuickActionsRow extends ConsumerWidget {
     final ownMessage =
         message.pubkey == (currentPubkey ?? ref.watch(myPubkeyProvider));
     final canRemind = ref.watch(reminderServiceProvider) != null;
-    final startsThreads = ref.watch(channelStartsThreadsProvider(channelId));
 
     final tiles = <Widget>[
       if (!ownMessage &&
           ref.watch(readStateProvider.select((state) => state.isReady)))
         _MarkReadUnreadTile(message: message, channelId: channelId),
-      if (messages != null && startsThreads)
+      if (messages != null)
         _MessageQuickActionTile(
           icon: BuzzIcons.messageSquareReply,
           label: 'Reply',
